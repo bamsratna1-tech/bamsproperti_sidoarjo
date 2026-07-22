@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bams Property Sidoarjo | Personal Agent Website</title>
+    <meta name="description" content="Agen properti terpercaya di Sidoarjo. Temukan rumah baru dan second terbaik untuk keluarga Anda.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Konfigurasi Tema Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            900: '#0f172a', // Navy gelap
+                            gold: '#d97706', // Gold/Amber
+                            goldlight: '#f59e0b'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS untuk Animasi dan Styling Tambahan -->
+    <style>
+        /* Animasi Swing/Fade Up saat di-scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px) scale(0.95);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Glassmorphism untuk Navbar */
+        .glass-nav {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Hover efek pada card */
+        .property-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .property-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Floating Animation untuk tombol WA */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .floating-wa {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Animasi slide untuk Halaman Detail */
+        .modal-enter {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+        .modal-active {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-gray-50 antialiased overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <a href="#" class="text-2xl font-serif font-bold text-white tracking-wider">
+                        Bams Property<span class="text-brand-gold"> SIDOARJO</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#beranda" class="text-gray-200 hover:text-brand-gold transition">Beranda</a>
+                    <a href="#rumah-baru" class="text-gray-200 hover:text-brand-gold transition">Rumah Baru</a>
+                    <a href="#rumah-second" class="text-gray-200 hover:text-brand-gold transition">Rumah Second</a>
+                    <a href="#layanan" class="text-gray-200 hover:text-brand-gold transition">Layanan</a>
+                    <a href="#kontak" class="bg-brand-gold hover:bg-brand-goldlight text-white px-5 py-2 rounded-full font-medium transition shadow-lg shadow-brand-gold/30">
+                        Hubungi Saya
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-white hover:text-brand-gold focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-900 border-t border-gray-700 mt-4 absolute w-full">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#beranda" class="block px-3 py-2 text-white hover:text-brand-gold">Beranda</a>
+                <a href="#rumah-baru" class="block px-3 py-2 text-white hover:text-brand-gold">Rumah Baru</a>
+                <a href="#rumah-second" class="block px-3 py-2 text-white hover:text-brand-gold">Rumah Second</a>
+                <a href="#kontak" class="block px-3 py-2 text-brand-gold font-bold">Hubungi Saya</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="relative h-screen flex items-center justify-center">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="Luxury Home" class="w-full h-full object-cover object-center" />
+            <div class="absolute inset-0 bg-gradient-to-r from-brand-900/90 to-brand-900/60"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto mt-20">
+            <p class="text-brand-gold font-medium tracking-widest uppercase mb-3 text-sm md:text-base reveal">Partner Properti Terpercaya Anda</p>
+            <h1 class="text-4xl md:text-6xl font-serif font-bold text-white mb-6 leading-tight reveal" style="transition-delay: 100ms;">
+                Wujudkan Rumah Impian Anda di <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-gold to-yellow-200">Sidoarjo</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-200 mb-10 reveal" style="transition-delay: 200ms;">
+                Spesialis properti kawasan Sidoarjo dan sekitarnya. Temukan hunian eksklusif, strategis, dan bernilai investasi tinggi.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4 reveal" style="transition-delay: 300ms;">
+                <a href="#rumah-baru" class="bg-brand-gold hover:bg-brand-goldlight text-white px-8 py-4 rounded-full font-semibold transition text-lg shadow-[0_0_20px_rgba(217,119,6,0.4)]">
+                    Lihat Listing Terbaru
+                </a>
+                <a href="#kontak" class="bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white border border-white/30 px-8 py-4 rounded-full font-semibold transition text-lg">
+                    Konsultasi Gratis
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="w-full md:w-5/12 reveal flex justify-center">
+                    <div class="relative w-64 h-64 sm:w-80 sm:h-80 mt-8 md:mt-0">
+                        <div class="absolute inset-0 bg-brand-gold rounded-full transform translate-x-4 translate-y-4"></div>
+                        <img src="aset/bams.jpg" alt="Agent Profile" class="relative rounded-full z-10 w-full h-full object-cover shadow-xl border-4 border-white" loading="lazy">
+                        <div class="absolute -bottom-6 left-1/2 transform -translate-x-1/2 bg-white/90 backdrop-blur rounded-full px-6 py-3 z-20 text-center shadow-lg border border-gray-100 whitespace-nowrap">
+                            <p class="font-bold text-brand-900 text-lg">Bams</p>
+                            <p class="text-brand-gold text-sm font-medium">Property Consultant</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-full md:w-7/12 reveal" style="transition-delay: 200ms;">
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold text-brand-900 mb-6 mt-8 md:mt-0">Kenapa Memilih Saya Sebagai Agen Anda?</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Dengan pengalaman lebih dari 8 tahun di pasar properti Sidoarjo, saya memahami betul karakteristik wilayah, tren harga, dan kebutuhan klien. Saya tidak sekadar menjual rumah, tapi membantu Anda menemukan hunian yang tepat untuk keluarga atau investasi menguntungkan.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-brand-50 p-3 rounded-lg text-brand-gold">
+                                <i class="fas fa-handshake text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-900">Negosiasi Terbaik</h4>
+                                <p class="text-sm text-gray-500">Membantu mendapatkan harga optimal.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="bg-brand-50 p-3 rounded-lg text-brand-gold">
+                                <i class="fas fa-file-contract text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-900">Legalitas Aman</h4>
+                                <p class="text-sm text-gray-500">Pendampingan penuh hingga serah terima.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="bg-brand-50 p-3 rounded-lg text-brand-gold">
+                                <i class="fas fa-search-location text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-900">Listing Terkurasi</h4>
+                                <p class="text-sm text-gray-500">Hanya properti dengan kredibilitas tinggi.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="bg-brand-50 p-3 rounded-lg text-brand-gold">
+                                <i class="fas fa-piggy-bank text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-900">Bantuan KPR</h4>
+                                <p class="text-sm text-gray-500">Kerjasama dengan berbagai bank terkemuka.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Homes Section -->
+    <section id="rumah-baru" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 md:mb-16 reveal">
+                <span class="text-brand-gold font-semibold tracking-wider text-sm">PROYEK TERBARU</span>
+                <h2 class="text-3xl md:text-5xl font-serif font-bold text-brand-900 mt-2">Rumah Baru di Sidoarjo</h2>
+                <div class="w-24 h-1 bg-brand-gold mx-auto mt-6 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 md:gap-8 lg:px-8">
+                
+                <!-- Card 1 -->
+                <div class="bg-white rounded-xl md:rounded-2xl overflow-hidden property-card reveal border border-gray-100 cursor-pointer flex flex-col" onclick="openDetail('unit-1')">
+                   <div class="relative w-full aspect-square md:aspect-[4/3] bg-gray-100 overflow-hidden shrink-0 flex items-center justify-center">
+                        <span class="absolute top-2 left-2 md:top-4 md:left-4 bg-green-500 text-white text-[10px] md:text-xs font-bold px-2 md:px-3 py-1 rounded-full z-10">BEST SELLER</span>
+                            <img src="aset/magersari.jpg" alt="Magersari" class="w-full h-full object-cover transition duration-500 hover:scale-110" loading="lazy">
+                    </div>
+                    <div class="p-3 md:p-6 flex flex-col flex-grow">
+                        <h3 class="text-sm md:text-xl font-bold text-brand-900 mb-1 truncate">Perumahan Kawasan Magersari </h3>
+                        <p class="text-gray-500 text-[10px] md:text-sm mb-2 md:mb-4 truncate"><i class="fas fa-map-marker-alt text-brand-gold mr-1 md:mr-2"></i>Sidoarjo Kota</p>
+                        <div class="flex justify-between items-center mb-2 md:mb-4 pb-2 md:pb-4 border-b border-gray-100">
+                            <div class="flex gap-2 md:gap-4">
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center"><i class="fas fa-bed text-brand-gold mr-1"></i> 3</span>
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center"><i class="fas fa-bath text-brand-gold mr-1"></i> 2</span>
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center hidden sm:flex"><i class="fas fa-vector-square text-brand-gold mr-1"></i> 70m²</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-end mt-auto">
+                            <div>
+                                <p class="text-[9px] md:text-xs text-gray-400 leading-tight">Mulai dari</p>
+                                <p class="text-xs md:text-xl font-bold text-brand-900">Rp 700 Juta</p>
+                            </div>
+                            <span class="bg-brand-50 text-brand-gold p-1 md:p-2 rounded-full hidden md:block">
+                                <i class="fas fa-arrow-right text-xs md:text-sm"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-xl md:rounded-2xl overflow-hidden property-card reveal border border-gray-100 cursor-pointer flex flex-col" style="transition-delay: 100ms;" onclick="openDetail('unit-2')">
+                    <div class="relative w-full aspect-square md:aspect-[4/3] bg-gray-100 overflow-hidden shrink-0 flex items-center justify-center">
+                        <span class="absolute top-2 left-2 md:top-4 md:left-4 bg-brand-gold text-white text-[10px] md:text-xs font-bold px-2 md:px-3 py-1 rounded-full z-10">PREMIUM</span>
+                        <img src="aset/Veranda.webp" alt="Kahuripan Nirwana Unit veranda" class="w-full h-full object-cover transition duration-500 hover:scale-110" loading="lazy">
+                    </div>
+                    <div class="p-3 md:p-6 flex flex-col flex-grow">
+                        <h3 class="text-sm md:text-xl font-bold text-brand-900 mb-1 truncate">Kahuripan Nirwana</h3>
+                        <p class="text-gray-500 text-[10px] md:text-sm mb-2 md:mb-4 truncate"><i class="fas fa-map-marker-alt text-brand-gold mr-1 md:mr-2"></i>Kahuripan Type Magna , Sidoarjo</p>
+                        <div class="flex justify-between items-center mb-2 md:mb-4 pb-2 md:pb-4 border-b border-gray-100">
+                            <div class="flex gap-2 md:gap-4">
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center"><i class="fas fa-bed text-brand-gold mr-1"></i> 4+1</span>
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center"><i class="fas fa-bath text-brand-gold mr-1"></i> 3+1</span>
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center hidden sm:flex"><i class="fas fa-vector-square text-brand-gold mr-1"></i> 145m²</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-end mt-auto">
+                            <div>
+                                <p class="text-[9px] md:text-xs text-gray-400 leading-tight">Mulai dari</p>
+                                <p class="text-xs md:text-xl font-bold text-brand-900">Rp 2.6 Milyar</p>
+                            </div>
+                            <span class="bg-brand-50 text-brand-gold p-1 md:p-2 rounded-full hidden md:block">
+                                <i class="fas fa-arrow-right text-xs md:text-sm"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-xl md:rounded-2xl overflow-hidden property-card reveal border border-gray-100 cursor-pointer flex flex-col" onclick="openDetail('unit-3')">
+                    <div class="relative w-full aspect-square md:aspect-[4/3] bg-gray-100 overflow-hidden shrink-0 flex items-center justify-center">
+                        <span class="absolute top-2 left-2 md:top-4 md:left-4 bg-blue-500 text-white text-[10px] md:text-xs font-bold px-2 md:px-3 py-1 rounded-full z-10">Tinggal 1 Unit Terakhir </span>
+                        <img src="aset/PKJ6.jpeg" alt="PKJ6" class="w-full h-full object-cover transition duration-500 hover:scale-110" loading="lazy">
+                    </div>
+                    <div class="p-3 md:p-6 flex flex-col flex-grow">
+                        <h3 class="text-sm md:text-xl font-bold text-brand-900 mb-1 truncate">Purna Karya Jaya</h3>
+                        <p class="text-gray-500 text-[10px] md:text-sm mb-2 md:mb-4 truncate"><i class="fas fa-map-marker-alt text-brand-gold mr-1 md:mr-2"></i>Ngemplak-Pagerwojo, Sidoarjo</p>
+                        <div class="flex justify-between items-center mb-2 md:mb-4 pb-2 md:pb-4 border-b border-gray-100">
+                            <div class="flex gap-2 md:gap-4">
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center"><i class="fas fa-bed text-brand-gold mr-1"></i> 3</span>
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center"><i class="fas fa-bath text-brand-gold mr-1"></i> 2</span>
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center hidden sm:flex"><i class="fas fa-vector-square text-brand-gold mr-1"></i> 92m²</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-end mt-auto">
+                            <div>
+                                <p class="text-[9px] md:text-xs text-gray-400 leading-tight">Mulai dari</p>
+                                <p class="text-xs md:text-xl font-bold text-brand-900">Rp 680 Juta</p>
+                            </div>
+                            <span class="bg-brand-50 text-brand-gold p-1 md:p-2 rounded-full hidden md:block">
+                                <i class="fas fa-arrow-right text-xs md:text-sm"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white rounded-xl md:rounded-2xl overflow-hidden property-card reveal border border-gray-100 cursor-pointer flex flex-col" style="transition-delay: 100ms;" onclick="openDetail('unit-4')">
+                    <div class="relative w-full aspect-square md:aspect-[4/3] bg-gray-100 overflow-hidden shrink-0 flex items-center justify-center">
+                        <img src="https://instagram.fsub32-2.fna.fbcdn.net/v/t51.82787-15/724010415_17876949855671577_586076809806206735_n.webp?_nc_cat=100&ig_cache_key=MzkxNzc2NTIwNTU5ODExODg3MA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuNjAwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=limksIPo9b4Q7kNvwEh_YBK&_nc_oc=AdqB_TMJyH8toHv-AYyiBTMdHXSUJmcr-7GOa17e9GG9GkMKVhDDzeaF339UO6x2vzLUKPp8ebGz7fzN3ITqpiyl&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=instagram.fsub32-2.fna&_nc_gid=pusir5ZZjBegNA4gStY6zQ&_nc_ss=7a22e&oh=00_AQB6oP3EHy31sxbAcho6r0Ps21pAidPfZxhJi4qESaQuFg&oe=6A65C6E2" alt="Wage Aloha" class="w-full h-full object-cover transition duration-500 hover:scale-110" loading="lazy">
+                    </div>
+                    <div class="p-3 md:p-6 flex flex-col flex-grow">
+                        <h3 class="text-sm md:text-xl font-bold text-brand-900 mb-1 truncate">Permata Suko</h3>
+                        <p class="text-gray-500 text-[10px] md:text-sm mb-2 md:mb-4 truncate"><i class="fas fa-map-marker-alt text-brand-gold mr-1 md:mr-2"></i>Aloha, Sidoarjo</p>
+                        <div class="flex justify-between items-center mb-2 md:mb-4 pb-2 md:pb-4 border-b border-gray-100">
+                            <div class="flex gap-2 md:gap-4">
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center"><i class="fas fa-bed text-brand-gold mr-1"></i> 2</span>
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center"><i class="fas fa-bath text-brand-gold mr-1"></i> 1</span>
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center hidden sm:flex"><i class="fas fa-vector-square text-brand-gold mr-1"></i> 66m²</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-end mt-auto">
+                            <div>
+                                <p class="text-[9px] md:text-xs text-gray-400 leading-tight">Mulai dari</p>
+                                <p class="text-xs md:text-xl font-bold text-brand-900">Rp 400 Juta</p>
+                            </div>
+                            <span class="bg-brand-50 text-brand-gold p-1 md:p-2 rounded-full hidden md:block">
+                                <i class="fas fa-arrow-right text-xs md:text-sm"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="bg-white rounded-xl md:rounded-2xl overflow-hidden property-card reveal border border-gray-100 cursor-pointer flex flex-col" onclick="openDetail('unit-5')">
+                    <div class="relative w-full aspect-square md:aspect-[4/3] bg-gray-100 overflow-hidden shrink-0 flex items-center justify-center">
+                        <span class="absolute top-2 left-2 md:top-4 md:left-4 bg-red-500 text-white text-[10px] md:text-xs font-bold px-2 md:px-3 py-1 rounded-full z-10">HOT PROMO</span>
+                        <img src="https://scontent.fsub32-2.fna.fbcdn.net/v/t51.82787-15/658780234_18453276142106778_3695923403762708536_n.webp?stp=dst-jpg_tt6&cstp=mx1080x1080&ctp=p526x296&_nc_cat=103&ccb=1-7&_nc_sid=127cfc&_nc_ohc=kVsNxKJE_5wQ7kNvwHyz7wu&_nc_oc=AdpbAj2bhmtaDtNAdk5t-fWNU3nypssrK8uLlIR_X_tORB1hafpMeivY3H1DVe59__Rdii15Lgbg_NL4uCS41TAR&_nc_zt=23&_nc_ht=scontent.fsub32-2.fna&_nc_gid=Y3Flt47mzXFwrJeqccid9A&_nc_ss=7b2a8&oh=00_AQAIaO61IF5zGecyQ52HmX5Pa0ifvSgbLMGtwFlrv7SpXQ&oe=6A65E086" alt="Tebel Gedangan" class="w-full h-full object-cover transition duration-500 hover:scale-110" loading="lazy">
+                    </div>
+                    <div class="p-3 md:p-6 flex flex-col flex-grow">
+                        <h3 class="text-sm md:text-xl font-bold text-brand-900 mb-1 truncate">Perum Tebel Gedangan</h3>
+                        <p class="text-gray-500 text-[10px] md:text-sm mb-2 md:mb-4 truncate"><i class="fas fa-map-marker-alt text-brand-gold mr-1 md:mr-2"></i>Gedangan, Sidoarjo</p>
+                        <div class="flex justify-between items-center mb-2 md:mb-4 pb-2 md:pb-4 border-b border-gray-100">
+                            <div class="flex gap-2 md:gap-4">
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center"><i class="fas fa-bed text-brand-gold mr-1"></i> 2</span>
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center"><i class="fas fa-bath text-brand-gold mr-1"></i> 1</span>
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center hidden sm:flex"><i class="fas fa-vector-square text-brand-gold mr-1"></i> 55m²</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-end mt-auto">
+                            <div>
+                                <p class="text-[9px] md:text-xs text-gray-400 leading-tight">Mulai dari</p>
+                                <p class="text-xs md:text-xl font-bold text-brand-900">Rp 40 Juta</p>
+                            </div>
+                            <span class="bg-brand-50 text-brand-gold p-1 md:p-2 rounded-full hidden md:block">
+                                <i class="fas fa-arrow-right text-xs md:text-sm"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="bg-white rounded-xl md:rounded-2xl overflow-hidden property-card reveal border border-gray-100 cursor-pointer flex flex-col" style="transition-delay: 100ms;" onclick="openDetail('unit-6')">
+                    <div class="relative w-full aspect-square md:aspect-[4/3] bg-gray-100 overflow-hidden shrink-0 flex items-center justify-center">
+                        <span class="absolute top-2 left-2 md:top-4 md:left-4 bg-brand-gold text-white text-[10px] md:text-xs font-bold px-2 md:px-3 py-1 rounded-full z-10">STRATEGIS</span>
+                        <img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWk3bNDm-K0DK2N79GjJk-V1yTrqcX4ilqkuNfGim7cCzA9kPSxf4O_VdQmVqApApvwWK6OFdLw1yEkWb4cVz1lscymyQepsN5u6znlCfuFVgohzAN31IHmlXVx8pbizrTCiuDFZABNyl81M=s1360-w1360-h1020-rw" alt="Mutiara City" class="w-full h-full object-cover transition duration-500 hover:scale-110" loading="lazy">
+                    </div>
+                    <div class="p-3 md:p-6 flex flex-col flex-grow">
+                        <h3 class="text-sm md:text-xl font-bold text-brand-900 mb-1 truncate">TAS 10</h3>
+                        <p class="text-gray-500 text-[10px] md:text-sm mb-2 md:mb-4 truncate"><i class="fas fa-map-marker-alt text-brand-gold mr-1 md:mr-2"></i>Wonoayu, Sidoarjo</p>
+                        <div class="flex justify-between items-center mb-2 md:mb-4 pb-2 md:pb-4 border-b border-gray-100">
+                            <div class="flex gap-2 md:gap-4">
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center"><i class="fas fa-bed text-brand-gold mr-1"></i> 2</span>
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center"><i class="fas fa-bath text-brand-gold mr-1"></i> 1</span>
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center hidden sm:flex"><i class="fas fa-vector-square text-brand-gold mr-1"></i> 90m²</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-end mt-auto">
+                            <div>
+                                <p class="text-[9px] md:text-xs text-gray-400 leading-tight">Mulai dari</p>
+                                <p class="text-xs md:text-xl font-bold text-brand-900">Rp 350 Juta</p>
+                            </div>
+                            <span class="bg-brand-50 text-brand-gold p-1 md:p-2 rounded-full hidden md:block">
+                                <i class="fas fa-arrow-right text-xs md:text-sm"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 7 -->
+                <div class="bg-white rounded-xl md:rounded-2xl overflow-hidden property-card reveal border border-gray-100 cursor-pointer flex flex-col" onclick="openDetail('unit-7')">
+                    <div class="relative w-full aspect-square md:aspect-[4/3] bg-gray-100 overflow-hidden shrink-0 flex items-center justify-center">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzd1xLosZ7ddMSoo1DlN7rMp-hMrkNqwGrXnKqw2NttTqtNI0v9r0O1mM&s=10" alt="CitraGarden" class="w-full h-full object-cover transition duration-500 hover:scale-110" loading="lazy">
+                    </div>
+                    <div class="p-3 md:p-6 flex flex-col flex-grow">
+                        <h3 class="text-sm md:text-xl font-bold text-brand-900 mb-1 truncate">Grand Royal Regency </h3>
+                        <p class="text-gray-500 text-[10px] md:text-sm mb-2 md:mb-4 truncate"><i class="fas fa-map-marker-alt text-brand-gold mr-1 md:mr-2"></i>Wage, Sidoarjo</p>
+                        <div class="flex justify-between items-center mb-2 md:mb-4 pb-2 md:pb-4 border-b border-gray-100">
+                            <div class="flex gap-2 md:gap-4">
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center"><i class="fas fa-bed text-brand-gold mr-1"></i> 3</span>
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center"><i class="fas fa-bath text-brand-gold mr-1"></i> 1</span>
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center hidden sm:flex"><i class="fas fa-vector-square text-brand-gold mr-1"></i> 75m²</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-end mt-auto">
+                            <div>
+                                <p class="text-[9px] md:text-xs text-gray-400 leading-tight">Mulai dari</p>
+                                <p class="text-xs md:text-xl font-bold text-brand-900">Rp 900 Juta</p>
+                            </div>
+                            <span class="bg-brand-50 text-brand-gold p-1 md:p-2 rounded-full hidden md:block">
+                                <i class="fas fa-arrow-right text-xs md:text-sm"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 8 -->
+                <div class="bg-white rounded-xl md:rounded-2xl overflow-hidden property-card reveal border border-gray-100 cursor-pointer flex flex-col" style="transition-delay: 100ms;" onclick="openDetail('unit-8')">
+                    <div class="relative w-full aspect-square md:aspect-[4/3] bg-gray-100 overflow-hidden shrink-0 flex items-center justify-center">
+                        <span class="absolute top-2 left-2 md:top-4 md:left-4 bg-green-500 text-white text-[10px] md:text-xs font-bold px-2 md:px-3 py-1 rounded-full z-10">MINIMALIS</span>
+                        <img src="https://properti1.com/blog/wp-content/uploads/2025/02/New-Nirwana-Anggaswangi.jpg" alt="Jayandaru" class="w-full h-full object-cover transition duration-500 hover:scale-110" loading="lazy">
+                    </div>
+                    <div class="p-3 md:p-6 flex flex-col flex-grow">
+                        <h3 class="text-sm md:text-xl font-bold text-brand-900 mb-1 truncate">New Nirwana Angaswangi</h3>
+                        <p class="text-gray-500 text-[10px] md:text-sm mb-2 md:mb-4 truncate"><i class="fas fa-map-marker-alt text-brand-gold mr-1 md:mr-2"></i>Sukodono, Sidoarjo</p>
+                        <div class="flex justify-between items-center mb-2 md:mb-4 pb-2 md:pb-4 border-b border-gray-100">
+                            <div class="flex gap-2 md:gap-4">
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center"><i class="fas fa-bed text-brand-gold mr-1"></i> 2</span>
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center"><i class="fas fa-bath text-brand-gold mr-1"></i> 1</span>
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center hidden sm:flex"><i class="fas fa-vector-square text-brand-gold mr-1"></i> 55m²</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-end mt-auto">
+                            <div>
+                                <p class="text-[9px] md:text-xs text-gray-400 leading-tight">Mulai dari</p>
+                                <p class="text-xs md:text-xl font-bold text-brand-900">Rp 575 Juta</p>
+                            </div>
+                            <span class="bg-brand-50 text-brand-gold p-1 md:p-2 rounded-full hidden md:block">
+                                <i class="fas fa-arrow-right text-xs md:text-sm"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 9 -->
+                <div class="bg-white rounded-xl md:rounded-2xl overflow-hidden property-card reveal border border-gray-100 cursor-pointer flex flex-col" onclick="openDetail('unit-9')">
+                    <div class="relative w-full aspect-square md:aspect-[4/3] bg-gray-100 overflow-hidden shrink-0 flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1502005097973-6a7082348e28?auto=format&fit=crop&w=800&q=80" alt="Delta Sari" class="w-full h-full object-cover transition duration-500 hover:scale-110" loading="lazy">
+                    </div>
+                    <div class="p-3 md:p-6 flex flex-col flex-grow">
+                        <h3 class="text-sm md:text-xl font-bold text-brand-900 mb-1 truncate">Delta Sari Indah</h3>
+                        <p class="text-gray-500 text-[10px] md:text-sm mb-2 md:mb-4 truncate"><i class="fas fa-map-marker-alt text-brand-gold mr-1 md:mr-2"></i>Waru, Sidoarjo</p>
+                        <div class="flex justify-between items-center mb-2 md:mb-4 pb-2 md:pb-4 border-b border-gray-100">
+                            <div class="flex gap-2 md:gap-4">
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center"><i class="fas fa-bed text-brand-gold mr-1"></i> 3</span>
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center"><i class="fas fa-bath text-brand-gold mr-1"></i> 2</span>
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center hidden sm:flex"><i class="fas fa-vector-square text-brand-gold mr-1"></i> 95m²</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-end mt-auto">
+                            <div>
+                                <p class="text-[9px] md:text-xs text-gray-400 leading-tight">Mulai dari</p>
+                                <p class="text-xs md:text-xl font-bold text-brand-900">Rp 1.3 Milyar</p>
+                            </div>
+                            <span class="bg-brand-50 text-brand-gold p-1 md:p-2 rounded-full hidden md:block">
+                                <i class="fas fa-arrow-right text-xs md:text-sm"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 10 -->
+                <div class="bg-white rounded-xl md:rounded-2xl overflow-hidden property-card reveal border border-gray-100 cursor-pointer flex flex-col" style="transition-delay: 100ms;" onclick="openDetail('unit-10')">
+                    <div class="relative w-full aspect-square md:aspect-[4/3] bg-gray-100 overflow-hidden shrink-0 flex items-center justify-center">
+                        <span class="absolute top-2 left-2 md:top-4 md:left-4 bg-blue-500 text-white text-[10px] md:text-xs font-bold px-2 md:px-3 py-1 rounded-full z-10">EKSLUSIF</span>
+                        <img src="https://images.unsplash.com/photo-1542361345-89e58247f2d5?auto=format&fit=crop&w=800&q=80" alt="Graha Anggrek" class="w-full h-full object-cover transition duration-500 hover:scale-110" loading="lazy">
+                    </div>
+                    <div class="p-3 md:p-6 flex flex-col flex-grow">
+                        <h3 class="text-sm md:text-xl font-bold text-brand-900 mb-1 truncate">Graha Anggrek Mas</h3>
+                        <p class="text-gray-500 text-[10px] md:text-sm mb-2 md:mb-4 truncate"><i class="fas fa-map-marker-alt text-brand-gold mr-1 md:mr-2"></i>Pagerwojo, Sidoarjo</p>
+                        <div class="flex justify-between items-center mb-2 md:mb-4 pb-2 md:pb-4 border-b border-gray-100">
+                            <div class="flex gap-2 md:gap-4">
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center"><i class="fas fa-bed text-brand-gold mr-1"></i> 3</span>
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center"><i class="fas fa-bath text-brand-gold mr-1"></i> 2</span>
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center hidden sm:flex"><i class="fas fa-vector-square text-brand-gold mr-1"></i> 80m²</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-end mt-auto">
+                            <div>
+                                <p class="text-[9px] md:text-xs text-gray-400 leading-tight">Mulai dari</p>
+                                <p class="text-xs md:text-xl font-bold text-brand-900">Rp 890 Juta</p>
+                            </div>
+                            <span class="bg-brand-50 text-brand-gold p-1 md:p-2 rounded-full hidden md:block">
+                                <i class="fas fa-arrow-right text-xs md:text-sm"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 11 -->
+                <div class="bg-white rounded-xl md:rounded-2xl overflow-hidden property-card reveal border border-gray-100 cursor-pointer flex flex-col" onclick="openDetail('unit-11')">
+                    <div class="relative w-full aspect-square md:aspect-[4/3] bg-gray-100 overflow-hidden shrink-0 flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1505843513577-22bb7d21e455?auto=format&fit=crop&w=800&q=80" alt="Natura" class="w-full h-full object-cover transition duration-500 hover:scale-110" loading="lazy">
+                    </div>
+                    <div class="p-3 md:p-6 flex flex-col flex-grow">
+                        <h3 class="text-sm md:text-xl font-bold text-brand-900 mb-1 truncate">Natura Residences</h3>
+                        <p class="text-gray-500 text-[10px] md:text-sm mb-2 md:mb-4 truncate"><i class="fas fa-map-marker-alt text-brand-gold mr-1 md:mr-2"></i>Sidoarjo Kota</p>
+                        <div class="flex justify-between items-center mb-2 md:mb-4 pb-2 md:pb-4 border-b border-gray-100">
+                            <div class="flex gap-2 md:gap-4">
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center"><i class="fas fa-bed text-brand-gold mr-1"></i> 2</span>
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center"><i class="fas fa-bath text-brand-gold mr-1"></i> 1</span>
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center hidden sm:flex"><i class="fas fa-vector-square text-brand-gold mr-1"></i> 45m²</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-end mt-auto">
+                            <div>
+                                <p class="text-[9px] md:text-xs text-gray-400 leading-tight">Mulai dari</p>
+                                <p class="text-xs md:text-xl font-bold text-brand-900">Rp 450 Juta</p>
+                            </div>
+                            <span class="bg-brand-50 text-brand-gold p-1 md:p-2 rounded-full hidden md:block">
+                                <i class="fas fa-arrow-right text-xs md:text-sm"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 12 -->
+                <div class="bg-white rounded-xl md:rounded-2xl overflow-hidden property-card reveal border border-gray-100 cursor-pointer flex flex-col" style="transition-delay: 100ms;" onclick="openDetail('unit-12')">
+                    <div class="relative w-full aspect-square md:aspect-[4/3] bg-gray-100 overflow-hidden shrink-0 flex items-center justify-center">
+                        <span class="absolute top-2 left-2 md:top-4 md:left-4 bg-green-500 text-white text-[10px] md:text-xs font-bold px-2 md:px-3 py-1 rounded-full z-10">NEW PHASE</span>
+                        <img src="https://images.unsplash.com/photo-1593696140826-c58b021acf8b?auto=format&fit=crop&w=800&q=80" alt="Surya Asri" class="w-full h-full object-cover transition duration-500 hover:scale-110" loading="lazy">
+                    </div>
+                    <div class="p-3 md:p-6 flex flex-col flex-grow">
+                        <h3 class="text-sm md:text-xl font-bold text-brand-900 mb-1 truncate">Surya Asri</h3>
+                        <p class="text-gray-500 text-[10px] md:text-sm mb-2 md:mb-4 truncate"><i class="fas fa-map-marker-alt text-brand-gold mr-1 md:mr-2"></i>Jumputrejo, Sidoarjo</p>
+                        <div class="flex justify-between items-center mb-2 md:mb-4 pb-2 md:pb-4 border-b border-gray-100">
+                            <div class="flex gap-2 md:gap-4">
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center"><i class="fas fa-bed text-brand-gold mr-1"></i> 2</span>
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center"><i class="fas fa-bath text-brand-gold mr-1"></i> 1</span>
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center hidden sm:flex"><i class="fas fa-vector-square text-brand-gold mr-1"></i> 50m²</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-end mt-auto">
+                            <div>
+                                <p class="text-[9px] md:text-xs text-gray-400 leading-tight">Mulai dari</p>
+                                <p class="text-xs md:text-xl font-bold text-brand-900">Rp 520 Juta</p>
+                            </div>
+                            <span class="bg-brand-50 text-brand-gold p-1 md:p-2 rounded-full hidden md:block">
+                                <i class="fas fa-arrow-right text-xs md:text-sm"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Lebih Banyak -->
+            <div class="text-center mt-12 reveal">
+                <a href="https://wa.me/6285232190937?text=Halo%20Admin%20Bamsproperty%20Sidoarjo,%20apakah%20ada%20info%20proyek%20rumah%20baru%20lainnya%20di%20Sidoarjo?" target="_blank" class="inline-flex items-center justify-center bg-white border-2 border-brand-900 text-brand-900 px-8 py-3 rounded-full font-bold hover:bg-brand-900 hover:text-white transition shadow-sm hover:shadow-md">
+                    Lihat Proyek Lainnya <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Second Homes Section -->
+    <section id="rumah-second" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="text-brand-gold font-semibold tracking-wider text-sm">READY TO MOVE</span>
+                <h2 class="text-3xl md:text-5xl font-serif font-bold text-brand-900 mt-2">Rumah Second Pilihan</h2>
+                <div class="w-24 h-1 bg-brand-gold mx-auto mt-6 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 md:gap-8 lg:px-8">
+                
+                <!-- Second 1 -->
+                <div class="bg-gray-50 rounded-xl md:rounded-2xl overflow-hidden property-card reveal border border-gray-200 cursor-pointer flex flex-col" onclick="openDetail('second-1')">
+                    <div class="relative w-full aspect-square md:aspect-[4/3] bg-gray-100 overflow-hidden shrink-0 flex items-center justify-center">
+                        <span class="absolute top-2 left-2 md:top-4 md:left-4 bg-gray-800 text-white text-[10px] md:text-xs font-bold px-2 md:px-3 py-1 rounded-full z-10">FURNISHED</span>
+                        <img src="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Gading Fajar" class="w-full h-full object-cover transition duration-500 hover:scale-110" loading="lazy">
+                    </div>
+                    <div class="p-3 md:p-6 flex flex-col flex-grow">
+                        <h3 class="text-sm md:text-xl font-bold text-brand-900 mb-1 truncate">Siap Huni Gading Fajar</h3>
+                        <p class="text-gray-500 text-[10px] md:text-sm mb-2 md:mb-4 truncate"><i class="fas fa-map-marker-alt text-gray-400 mr-1 md:mr-2"></i>Lingkar Barat, Sidoarjo</p>
+                        <div class="flex justify-between items-center mb-2 md:mb-4 pb-2 md:pb-4 border-b border-gray-200">
+                            <div class="flex gap-2 md:gap-4">
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center"><i class="fas fa-bed text-gray-400 mr-1"></i> 3</span>
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center"><i class="fas fa-bath text-gray-400 mr-1"></i> 2</span>
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center hidden sm:flex"><i class="fas fa-vector-square text-gray-400 mr-1"></i> 90m²</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-end mt-auto">
+                            <div>
+                                <p class="text-[9px] md:text-xs text-gray-400 leading-tight">Harga (SHM)</p>
+                                <p class="text-xs md:text-xl font-bold text-brand-900">Rp 750 Juta</p>
+                            </div>
+                            <span class="bg-white text-gray-400 border border-gray-200 p-1 md:p-2 rounded-full hidden md:block">
+                                <i class="fas fa-arrow-right text-xs md:text-sm"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Second 2 -->
+                <div class="bg-gray-50 rounded-xl md:rounded-2xl overflow-hidden property-card reveal border border-gray-200 cursor-pointer flex flex-col" style="transition-delay: 100ms;" onclick="openDetail('second-2')">
+                    <div class="relative w-full aspect-square md:aspect-[4/3] bg-gray-100 overflow-hidden shrink-0 flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1449844908441-8829872d2607?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Waru" class="w-full h-full object-cover transition duration-500 hover:scale-110" loading="lazy">
+                    </div>
+                    <div class="p-3 md:p-6 flex flex-col flex-grow">
+                        <h3 class="text-sm md:text-xl font-bold text-brand-900 mb-1 truncate">Dekat Tol Waru</h3>
+                        <p class="text-gray-500 text-[10px] md:text-sm mb-2 md:mb-4 truncate"><i class="fas fa-map-marker-alt text-gray-400 mr-1 md:mr-2"></i>Waru, Sidoarjo</p>
+                        <div class="flex justify-between items-center mb-2 md:mb-4 pb-2 md:pb-4 border-b border-gray-200">
+                            <div class="flex gap-2 md:gap-4">
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center"><i class="fas fa-bed text-gray-400 mr-1"></i> 4</span>
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center"><i class="fas fa-bath text-gray-400 mr-1"></i> 3</span>
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center hidden sm:flex"><i class="fas fa-vector-square text-gray-400 mr-1"></i> 120m²</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-end mt-auto">
+                            <div>
+                                <p class="text-[9px] md:text-xs text-gray-400 leading-tight">Harga (SHM)</p>
+                                <p class="text-xs md:text-xl font-bold text-brand-900">Rp 1.2 Milyar</p>
+                            </div>
+                            <span class="bg-white text-gray-400 border border-gray-200 p-1 md:p-2 rounded-full hidden md:block">
+                                <i class="fas fa-arrow-right text-xs md:text-sm"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Second 3 -->
+                <div class="bg-gray-50 rounded-xl md:rounded-2xl overflow-hidden property-card reveal border border-gray-200 cursor-pointer flex flex-col" onclick="openDetail('second-3')">
+                    <div class="relative w-full aspect-square md:aspect-[4/3] bg-gray-100 overflow-hidden shrink-0 flex items-center justify-center">
+                        <span class="absolute top-2 left-2 md:top-4 md:left-4 bg-red-500 text-white text-[10px] md:text-xs font-bold px-2 md:px-3 py-1 rounded-full z-10">BU CEPAT</span>
+                        <img src="https://images.unsplash.com/photo-1572120360610-d971b9d7767c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Tulangan" class="w-full h-full object-cover transition duration-500 hover:scale-110" loading="lazy">
+                    </div>
+                    <div class="p-3 md:p-6 flex flex-col flex-grow">
+                        <h3 class="text-sm md:text-xl font-bold text-brand-900 mb-1 truncate">Tanah Luas Tulangan</h3>
+                        <p class="text-gray-500 text-[10px] md:text-sm mb-2 md:mb-4 truncate"><i class="fas fa-map-marker-alt text-gray-400 mr-1 md:mr-2"></i>Tulangan, Sidoarjo</p>
+                        <div class="flex justify-between items-center mb-2 md:mb-4 pb-2 md:pb-4 border-b border-gray-200">
+                            <div class="flex gap-2 md:gap-4">
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center"><i class="fas fa-bed text-gray-400 mr-1"></i> 2</span>
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center"><i class="fas fa-bath text-gray-400 mr-1"></i> 1</span>
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center hidden sm:flex"><i class="fas fa-vector-square text-gray-400 mr-1"></i> 150m²</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-end mt-auto">
+                            <div>
+                                <p class="text-[9px] md:text-xs text-gray-400 leading-tight">Harga (SHM)</p>
+                                <p class="text-xs md:text-xl font-bold text-brand-900">Rp 450 Juta</p>
+                            </div>
+                            <span class="bg-white text-gray-400 border border-gray-200 p-1 md:p-2 rounded-full hidden md:block">
+                                <i class="fas fa-arrow-right text-xs md:text-sm"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Second 4 -->
+                <div class="bg-gray-50 rounded-xl md:rounded-2xl overflow-hidden property-card reveal border border-gray-200 cursor-pointer flex flex-col" style="transition-delay: 100ms;" onclick="openDetail('second-4')">
+                    <div class="relative w-full aspect-square md:aspect-[4/3] bg-gray-100 overflow-hidden shrink-0 flex items-center justify-center">
+                        <span class="absolute top-2 left-2 md:top-4 md:left-4 bg-brand-gold text-white text-[10px] md:text-xs font-bold px-2 md:px-3 py-1 rounded-full z-10">LUXURY</span>
+                        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80" alt="Taman Pinang" class="w-full h-full object-cover transition duration-500 hover:scale-110" loading="lazy">
+                    </div>
+                    <div class="p-3 md:p-6 flex flex-col flex-grow">
+                        <h3 class="text-sm md:text-xl font-bold text-brand-900 mb-1 truncate">Mewah Taman Pinang</h3>
+                        <p class="text-gray-500 text-[10px] md:text-sm mb-2 md:mb-4 truncate"><i class="fas fa-map-marker-alt text-gray-400 mr-1 md:mr-2"></i>Sidoarjo Kota</p>
+                        <div class="flex justify-between items-center mb-2 md:mb-4 pb-2 md:pb-4 border-b border-gray-200">
+                            <div class="flex gap-2 md:gap-4">
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center"><i class="fas fa-bed text-gray-400 mr-1"></i> 5</span>
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center"><i class="fas fa-bath text-gray-400 mr-1"></i> 4</span>
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center hidden sm:flex"><i class="fas fa-vector-square text-gray-400 mr-1"></i> 200m²</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-end mt-auto">
+                            <div>
+                                <p class="text-[9px] md:text-xs text-gray-400 leading-tight">Harga (SHM)</p>
+                                <p class="text-xs md:text-xl font-bold text-brand-900">Rp 2.5 Milyar</p>
+                            </div>
+                            <span class="bg-white text-gray-400 border border-gray-200 p-1 md:p-2 rounded-full hidden md:block">
+                                <i class="fas fa-arrow-right text-xs md:text-sm"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Second 5 -->
+                <div class="bg-gray-50 rounded-xl md:rounded-2xl overflow-hidden property-card reveal border border-gray-200 cursor-pointer flex flex-col" onclick="openDetail('second-5')">
+                    <div class="relative w-full aspect-square md:aspect-[4/3] bg-gray-100 overflow-hidden shrink-0 flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1512915922686-57c11dde9b6b?auto=format&fit=crop&w=800&q=80" alt="Pondok Tjandra" class="w-full h-full object-cover transition duration-500 hover:scale-110" loading="lazy">
+                    </div>
+                    <div class="p-3 md:p-6 flex flex-col flex-grow">
+                        <h3 class="text-sm md:text-xl font-bold text-brand-900 mb-1 truncate">Pondok Tjandra Indah</h3>
+                        <p class="text-gray-500 text-[10px] md:text-sm mb-2 md:mb-4 truncate"><i class="fas fa-map-marker-alt text-gray-400 mr-1 md:mr-2"></i>Waru, Perbatasan Sby</p>
+                        <div class="flex justify-between items-center mb-2 md:mb-4 pb-2 md:pb-4 border-b border-gray-200">
+                            <div class="flex gap-2 md:gap-4">
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center"><i class="fas fa-bed text-gray-400 mr-1"></i> 4</span>
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center"><i class="fas fa-bath text-gray-400 mr-1"></i> 3</span>
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center hidden sm:flex"><i class="fas fa-vector-square text-gray-400 mr-1"></i> 150m²</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-end mt-auto">
+                            <div>
+                                <p class="text-[9px] md:text-xs text-gray-400 leading-tight">Harga (SHM)</p>
+                                <p class="text-xs md:text-xl font-bold text-brand-900">Rp 1.8 Milyar</p>
+                            </div>
+                            <span class="bg-white text-gray-400 border border-gray-200 p-1 md:p-2 rounded-full hidden md:block">
+                                <i class="fas fa-arrow-right text-xs md:text-sm"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Second 6 -->
+                <div class="bg-gray-50 rounded-xl md:rounded-2xl overflow-hidden property-card reveal border border-gray-200 cursor-pointer flex flex-col" style="transition-delay: 100ms;" onclick="openDetail('second-6')">
+                    <div class="relative w-full aspect-square md:aspect-[4/3] bg-gray-100 overflow-hidden shrink-0 flex items-center justify-center">
+                        <span class="absolute top-2 left-2 md:top-4 md:left-4 bg-blue-500 text-white text-[10px] md:text-xs font-bold px-2 md:px-3 py-1 rounded-full z-10">NEGO TIPIS</span>
+                        <img src="https://images.unsplash.com/photo-1576941089067-2de3c901e126?auto=format&fit=crop&w=800&q=80" alt="Taman Tiara" class="w-full h-full object-cover transition duration-500 hover:scale-110" loading="lazy">
+                    </div>
+                    <div class="p-3 md:p-6 flex flex-col flex-grow">
+                        <h3 class="text-sm md:text-xl font-bold text-brand-900 mb-1 truncate">Taman Tiara Mediterania</h3>
+                        <p class="text-gray-500 text-[10px] md:text-sm mb-2 md:mb-4 truncate"><i class="fas fa-map-marker-alt text-gray-400 mr-1 md:mr-2"></i>Pusat Kota, Sidoarjo</p>
+                        <div class="flex justify-between items-center mb-2 md:mb-4 pb-2 md:pb-4 border-b border-gray-200">
+                            <div class="flex gap-2 md:gap-4">
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center"><i class="fas fa-bed text-gray-400 mr-1"></i> 3</span>
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center"><i class="fas fa-bath text-gray-400 mr-1"></i> 2</span>
+                                <span class="text-[10px] md:text-sm text-gray-600 flex items-center hidden sm:flex"><i class="fas fa-vector-square text-gray-400 mr-1"></i> 130m²</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-end mt-auto">
+                            <div>
+                                <p class="text-[9px] md:text-xs text-gray-400 leading-tight">Harga (SHM)</p>
+                                <p class="text-xs md:text-xl font-bold text-brand-900">Rp 1.6 Milyar</p>
+                            </div>
+                            <span class="bg-white text-gray-400 border border-gray-200 p-1 md:p-2 rounded-full hidden md:block">
+                                <i class="fas fa-arrow-right text-xs md:text-sm"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="text-center mt-12 reveal">
+                <a href="https://wa.me/6285232190937?text=Halo%20Pak%20Budi,%20ada%20listingan%20rumah%20second%20lainnya?" target="_blank" class="inline-flex items-center text-brand-900 font-bold hover:text-brand-gold transition">
+                    Lihat Semua Rumah Second <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Banner Section -->
+    <section class="py-16 relative overflow-hidden bg-brand-900">
+        <!-- Abstract shapes background -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 rounded-full bg-brand-gold opacity-10 blur-2xl"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-blue-500 opacity-10 blur-2xl"></div>
+        
+        <div class="max-w-5xl mx-auto px-4 relative z-10 text-center reveal">
+            <h2 class="text-3xl md:text-4xl font-serif font-bold text-white mb-4">
+                Punya Properti Nganggur di Sidoarjo?
+            </h2>
+            <p class="text-xl text-gray-300 mb-8 max-w-3xl mx-auto">
+                Mau rumah Anda dipromosikan secara profesional dan dilihat oleh ratusan calon pembeli serius setiap harinya? Serahkan pada ahlinya.
+            </p>
+            <a href="https://wa.me/6285232190937?text=Halo%20Admin,%20saya%20punya%20rumah%20di%20Sidoarjo%20dan%20ingin%20dibantu%20jual/titip%20listing." target="_blank" 
+               class="inline-block bg-brand-gold hover:bg-brand-goldlight text-brand-900 font-bold text-lg px-8 py-4 rounded-full shadow-[0_0_20px_rgba(217,119,6,0.5)] transition transform hover:-translate-y-1">
+                <i class="fab fa-whatsapp mr-2 text-xl"></i> Titip Jual Sekarang
+            </a>
+        </div>
+    </section>
+
+    <!-- Contact Form & Footer -->
+    <footer id="kontak" class="bg-gray-900 pt-20 pb-10 border-t-4 border-brand-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 mb-16">
+                
+                <!-- Info Agent -->
+                <div class="reveal">
+                    <a href="#" class="text-3xl font-serif font-bold text-white tracking-wider mb-6 inline-block">
+                        Bams Property<span class="text-brand-gold"> SIDOARJO</span>
+                    </a>
+                    <p class="text-gray-400 mb-8 leading-relaxed">
+                        Kami berkomitmen memberikan pelayanan terbaik dalam pencarian dan pemasaran properti di kawasan Sidoarjo dan sekitarnya. Transparansi, keamanan, dan kepuasan Anda adalah prioritas kami.
+                    </p>
+                    
+                    <div class="space-y-4 text-gray-300">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-brand-gold">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <span>0852-3219-0937</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-brand-gold">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <span>Jl. Pahlawan, Sidoarjo, Jawa Timur</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 hover:bg-brand-gold flex items-center justify-center text-white transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 hover:bg-brand-gold flex items-center justify-center text-white transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 hover:bg-brand-gold flex items-center justify-center text-white transition"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <!-- Maps & Meeting Point -->
+                <div class="reveal" style="transition-delay: 100ms;">
+                    <h3 class="text-2xl font-serif font-bold text-white mb-2">Mari Bertemu & Diskusi</h3>
+                    <p class="text-gray-400 mb-6 text-sm leading-relaxed">
+                        Sebagai agen independen, saya sangat fleksibel. Kita bisa bertemu langsung di lokasi survei, atau berdiskusi santai sambil ngopi di sekitar Sidoarjo.
+                    </p>
+                    <div class="w-full h-48 md:h-56 rounded-xl overflow-hidden border border-gray-700 relative group">
+                        <!-- Overlay interaktif sederhana -->
+                        <div class="absolute inset-0 bg-brand-900/20 group-hover:bg-transparent transition duration-300 pointer-events-none z-10"></div>
+                        <iframe 
+                            src="https://maps.google.com/maps?q=Alun-Alun%20Sidoarjo&t=&z=14&ie=UTF8&iwloc=&output=embed" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            class="relative z-0">
+                        </iframe>
+                    </div>
+                </div>
+
+                <!-- Form to WA -->
+                <div class="bg-gray-800 p-8 rounded-2xl reveal" style="transition-delay: 200ms;">
+                    <h3 class="text-2xl font-serif font-bold text-white mb-2">Mari Berdiskusi</h3>
+                    <p class="text-gray-400 mb-6 text-sm">Isi form di bawah, kami akan membalas via WhatsApp secepatnya.</p>
+                    
+                    <form id="waForm" class="space-y-4">
+                        <div>
+                            <label class="block text-gray-300 text-sm font-medium mb-1">Tujuan Anda</label>
+                            <select id="form-type" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-gold focus:ring-1 focus:ring-brand-gold appearance-none" required>
+                                <option value="Beli Rumah Baru">Ingin Beli Rumah Baru</option>
+                                <option value="Beli Rumah Second">Ingin Beli Rumah Second</option>
+                                <option value="Titip Jual Rumah">Ingin Titip Jual Rumah</option>
+                                <option value="Konsultasi KPR">Konsultasi KPR</option>
+                            </select>
+                        </div>
+                        <div>
+                            <input type="text" id="form-name" placeholder="Nama Lengkap" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-gold focus:ring-1 focus:ring-brand-gold" required>
+                        </div>
+                        <div>
+                            <input type="tel" id="form-phone" placeholder="Nomor WhatsApp" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-gold focus:ring-1 focus:ring-brand-gold" required>
+                        </div>
+                        <div>
+                            <textarea id="form-message" rows="3" placeholder="Tulis pesan atau pertanyaan Anda disini..." class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-gold focus:ring-1 focus:ring-brand-gold" required></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-brand-gold hover:bg-brand-goldlight text-brand-900 font-bold py-3 rounded-lg transition mt-2">
+                            Kirim Pesan ke WhatsApp <i class="fab fa-whatsapp ml-1"></i>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm">© 2026 Bams Property Sidoarjo by Bams. All rights reserved.</p>
+                <div class="mt-4 md:mt-0 space-x-4">
+                    <a href="#" class="text-gray-500 hover:text-brand-gold text-sm transition">Privacy Policy</a>
+                    <a href="#" class="text-gray-500 hover:text-brand-gold text-sm transition">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/6285232190937?text=Halo%20Bapak,%20saya%20ingin%20tanya%20seputar%20properti%20di%20Sidoarjo." target="_blank" class="fixed bottom-6 right-6 bg-[#25D366] text-white p-4 rounded-full shadow-2xl z-40 floating-wa hover:bg-[#1ebe5d] transition-colors flex items-center justify-center" title="Chat via WhatsApp">
+        <i class="fab fa-whatsapp text-3xl"></i>
+        <!-- Ping animation -->
+        <span class="absolute inline-flex h-full w-full rounded-full bg-[#25D366] opacity-75 animate-ping -z-10"></span>
+    </a>
+
+    <div id="property-detail-overlay" class="fixed inset-0 bg-gray-50 z-[100] hidden overflow-y-auto modal-enter transition-all duration-300">
+        <!-- Sticky Header (Panah Back) -->
+        <div class="sticky top-0 bg-white/95 backdrop-blur-md border-b border-gray-100 z-50 px-4 py-4 flex items-center shadow-sm">
+            <button onclick="closeDetail()" class="flex items-center text-brand-900 font-medium hover:text-brand-gold transition">
+                <i class="fas fa-arrow-left mr-3 text-lg"></i> <span class="font-bold">Kembali</span>
+            </button>
+            <h2 id="detail-header-title" class="ml-auto font-serif font-bold text-gray-800 truncate max-w-[150px] md:max-w-xs text-sm md:text-base">Detail Properti</h2>
+        </div>
+        
+        <!-- Konten Detail -->
+        <div class="max-w-4xl mx-auto pb-28 md:pb-32 bg-white min-h-screen">
+            
+            <!-- Gallery Section (1 Main Photo, 4 Thumbs) -->
+            <div class="p-4 md:p-6">
+                <!-- Main Image -->
+                <div class="rounded-xl overflow-hidden h-60 md:h-[450px] mb-3 relative bg-gray-200">
+                    <img id="detail-main-img" src="" class="w-full h-full object-cover transition duration-300" alt="Main Photo">
+                    <span id="detail-badge" class="absolute top-4 left-4 bg-brand-gold text-white text-xs font-bold px-3 py-1 rounded-full z-10 hidden"></span>
+                </div>
+                <!-- Thumbnail Row -->
+                <div id="detail-thumbnails" class="flex gap-2 md:gap-4 overflow-x-auto scrollbar-hide py-1">
+                    <!-- Thumbnails di-generate via JS -->
+                </div>
+            </div>
+
+            <!-- Informasi Spesifikasi -->
+            <div class="px-4 md:px-6 py-2">
+                <h1 id="detail-title" class="text-2xl md:text-4xl font-bold text-brand-900 mb-2">Nama Properti</h1>
+                <p class="text-gray-500 mb-6 text-sm md:text-base"><i class="fas fa-map-marker-alt text-brand-gold mr-2"></i><span id="detail-location">Lokasi</span></p>
+                
+                <h2 class="text-xl md:text-3xl font-bold text-brand-gold mb-6" id="detail-price">Harga</h2>
+                
+                <!-- Kotak Spesifikasi -->
+                <div class="grid grid-cols-3 gap-3 md:gap-6 mb-8 border-y border-gray-100 py-6">
+                    <div class="text-center">
+                        <i class="fas fa-bed text-2xl text-gray-400 mb-2"></i>
+                        <p class="text-brand-900 font-bold text-lg" id="detail-bed">0</p>
+                        <p class="text-xs text-gray-500">K. Tidur</p>
+                    </div>
+                    <div class="text-center border-l border-r border-gray-100">
+                        <i class="fas fa-bath text-2xl text-gray-400 mb-2"></i>
+                        <p class="text-brand-900 font-bold text-lg" id="detail-bath">0</p>
+                        <p class="text-xs text-gray-500">K. Mandi</p>
+                    </div>
+                    <div class="text-center">
+                        <i class="fas fa-vector-square text-2xl text-gray-400 mb-2"></i>
+                        <p class="text-brand-900 font-bold text-lg" id="detail-area">0m²</p>
+                        <p class="text-xs text-gray-500">Luas Bgn</p>
+                    </div>
+                </div>
+
+                <!-- Deskripsi Panjang -->
+                <h3 class="text-lg md:text-xl font-bold text-brand-900 mb-3">Deskripsi Hunian</h3>
+                <p id="detail-desc" class="text-gray-600 leading-relaxed text-sm md:text-base mb-8 whitespace-pre-line">Deskripsi akan muncul disini.</p>
+                
+                <!-- Fasilitas Tambahan (Dummy List) -->
+                <h3 class="text-lg md:text-xl font-bold text-brand-900 mb-4">Fasilitas Cluster</h3>
+                <div class="grid grid-cols-2 gap-4 text-sm text-gray-600 mb-8">
+                    <div class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> One Gate System</div>
+                    <div class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> Keamanan 24 Jam</div>
+                    <div class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> Taman Bermain</div>
+                    <div class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> Row Jalan Lebar</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sticky Footer CTA Khusus Detail -->
+        <div class="fixed bottom-0 w-full bg-white border-t border-gray-200 p-4 z-50 shadow-[0_-10px_20px_rgba(0,0,0,0.05)]">
+            <div class="max-w-4xl mx-auto flex justify-between items-center">
+                <div class="hidden sm:block">
+                    <p class="text-xs text-gray-500">Tertarik dengan unit ini?</p>
+                    <p class="text-sm font-bold text-brand-900 truncate" id="detail-footer-title">Nama Properti</p>
+                </div>
+                <a id="detail-wa-btn" href="#" target="_blank" class="w-full sm:w-auto text-center bg-[#25D366] hover:bg-[#1ebe5d] text-white px-6 py-3 md:py-4 rounded-xl md:rounded-full font-bold flex justify-center items-center transition shadow-lg shadow-[#25D366]/30">
+                    <i class="fab fa-whatsapp mr-2 text-xl"></i> Tanya Ketersediaan
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Javascript -->
+    <script>
+        const propertiesData = {
+            'unit-1': {
+                title: 'Pondok Jati Residence',
+                badge: 'NEW RELEASE',
+                badgeColor: 'bg-green-500',
+                location: 'Sidoarjo Kota',
+                price: 'Rp 850 Juta',
+                specs: { bed: 3, bath: 2, area: '75' },
+                desc: 'Hunian eksklusif bergaya Tropis Modern di pusat kota Sidoarjo.\n\nKeunggulan Lokasi:\n- 5 Menit ke Gerbang Tol Sidoarjo\n- 3 Menit ke Lippo Plaza\n- Dikelilingi sekolah-sekolah favorit (SD, SMP, SMA)\n- Lingkungan sangat asri, tenang, dan bebas banjir.\n\nCocok untuk keluarga muda yang mencari kenyamanan dan akses mobilitas tinggi di pusat kota.',
+                images: [
+                    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', // Ruang Keluarga
+                    'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', // Dapur
+                    'https://images.unsplash.com/photo-1540518614846-7eded433c457?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', // Kamar
+                    'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'  // Kamar Mandi
+                ]
+            },
+            'unit-2': {
+                title: 'Kahuripan Nirwana',
+                badge: 'PREMIUM',
+                badgeColor: 'bg-brand-gold',
+                location: 'Kawasan Pazkul, Sidoarjo',
+                price: 'Rp 1.5 Milyar',
+                specs: { bed: 4, bath: 3, area: '120' },
+                desc: 'Cluster paling prestisius di Sidoarjo. Menawarkan gaya hidup modern dengan fasilitas kota mandiri terlengkap.\n\nKeunggulan Kawasan:\n- Berada di dalam kawasan superblock\n- Dekat dengan area komersial Pazkul, Aston Hotel, dan Apartemen Tamansari\n- Infrastruktur bawah tanah (underground utilities)\n- Keamanan berlapis dengan pantauan CCTV kawasan.\n\nInvestasi yang tidak pernah turun nilainya.',
+                images: [
+                    'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1600607687931-ce8e004a8c27?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', // Fasad Modern
+                    'https://images.unsplash.com/photo-1600210491369-e753d80a41f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', // Ruang Tamu Luas
+                    'https://images.unsplash.com/photo-1505691938895-1758d7feb511?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', // Kamar Master
+                    'https://images.unsplash.com/photo-1600566752355-35792bedcfea?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'  // Halaman
+                ]
+            },
+            'unit-3': {
+                title: 'Puri Surya Jaya',
+                badge: 'SMART HOME',
+                badgeColor: 'bg-blue-500',
+                location: 'Gedangan, Sidoarjo',
+                price: 'Rp 1.1 Milyar',
+                specs: { bed: 3, bath: 2, area: '90' },
+                desc: 'Perumahan skala besar dengan konsep Smart Home System pertama di kelasnya. Memudahkan Anda mengontrol rumah dari genggaman.\n\nFitur Smart Home:\n- Smart Door Lock\n- CCTV IP Camera terintegrasi HP\n- Smart Light Switch\n\nLokasi sangat strategis di Nol Jalan Raya Gedangan, akses cepat menuju Surabaya maupun Sidoarjo Kota.',
+                images: [
+                    'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1558036117-15d82a90b9b1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', // Smart living
+                    'https://images.unsplash.com/photo-1600585154526-990dced4db0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', // Dapur bersih
+                    'https://images.unsplash.com/photo-1600607688069-b50146059dce?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', // Kamar
+                    'https://images.unsplash.com/photo-1600566753086-00f18efc2291?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'  // Balkon/Teras
+                ]
+            },
+            'unit-4': {
+                title: 'Safira Garden',
+                badge: '',
+                badgeColor: '',
+                location: 'Sepanjang, Sidoarjo',
+                price: 'Rp 550 Juta',
+                specs: { bed: 2, bath: 1, area: '54' },
+                desc: 'Pilihan paling masuk akal untuk keluarga baru. Harga terjangkau dengan spesifikasi bangunan berkualitas dari developer terpercaya (Chalidana Group).\n\nKeunggulan:\n- Cicilan KPR sangat ringan\n- Row jalan lebar\n- Dekat dengan area perbatasan Surabaya (Kletek/Sepanjang)\n- Desain minimalis kekinian, sisa lahan belakang masih luas untuk pengembangan.',
+                images: [
+                    'https://images.unsplash.com/photo-1600566753086-00f18efc2291?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1600121848594-d8644e57abab?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', // Interior minimalis
+                    'https://images.unsplash.com/photo-1600585154363-67eb9e2e2099?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', // Ruang tamu
+                    'https://images.unsplash.com/photo-1522771731478-45ebd3c40158?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', // Kamar kecil
+                    'https://images.unsplash.com/photo-1584622781564-1d987f7333c1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'  // Kamar mandi minimalis
+                ]
+            },
+            'unit-5': {
+                title: 'Grand Teratai',
+                badge: 'HOT PROMO',
+                badgeColor: 'bg-red-500',
+                location: 'Buduran, Sidoarjo',
+                price: 'Rp 650 Juta',
+                specs: { bed: 2, bath: 1, area: '60' },
+                desc: 'Hunian minimalis di kawasan Buduran dengan cicilan yang sangat ringan. Dekat dengan jalan raya provinsi dan kawasan industri, cocok untuk investasi atau tempat tinggal pekerja di sekitarnya.\n\nPromo Spesial Bulan Ini:\n- Free BPHTB\n- Free Biaya KPR\n- Bonus Kanopi',
+                images: [
+                    'https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1556912172-45b7ee9819d3?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=800&q=80'
+                ]
+            },
+            'unit-6': {
+                title: 'Mutiara City',
+                badge: 'STRATEGIS',
+                badgeColor: 'bg-brand-gold',
+                location: 'Pusat Kota, Sidoarjo',
+                price: 'Rp 980 Juta',
+                specs: { bed: 3, bath: 2, area: '85' },
+                desc: 'Cluster premium di tengah jantung kota Sidoarjo. Akses mudah ke alun-alun, stasiun, dan pusat perbelanjaan. Desain fasad modern dengan penataan ruang yang sangat efisien.\n\nFasilitas:\n- Kolam renang clubhouse\n- Jogging track\n- Masjid dalam kawasan',
+                images: [
+                    'https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=800&q=80'
+                ]
+            },
+            'unit-7': {
+                title: 'CitraGarden Sidoarjo',
+                badge: '',
+                badgeColor: '',
+                location: 'Entalsewu, Sidoarjo',
+                price: 'Rp 1.8 Milyar',
+                specs: { bed: 4, bath: 3, area: '150' },
+                desc: 'Kawasan hunian paling prestisius dari developer ternama Ciputra Group. Menawarkan konsep Green Living dengan ROW jalan Boulevard yang sangat lebar dan asri.\n\nKeunggulan:\n- Pengelolaan lingkungan setara resort\n- Security & CCTV 24/7\n- Commercial Area di gerbang utama\n- Nilai investasi naik tajam setiap tahun',
+                images: [
+                    'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1600607687931-ce8e004a8c27?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1600210491369-e753d80a41f3?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80'
+                ]
+            },
+            'unit-8': {
+                title: 'Jayandaru Residence',
+                badge: 'MINIMALIS',
+                badgeColor: 'bg-green-500',
+                location: 'Taman, Sidoarjo',
+                price: 'Rp 480 Juta',
+                specs: { bed: 2, bath: 1, area: '55' },
+                desc: 'Rumah compact yang didesain khusus untuk generasi milenial. Sangat dekat dengan perbatasan Surabaya (Kletek/Sepanjang). Mobilitas ke Surabaya Selatan sangat cepat.\n\nSpesifikasi Bangunan:\n- Rangka atap galvalum\n- Bata merah\n- Kusen alumunium anti rayap',
+                images: [
+                    'https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1522771731478-45ebd3c40158?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1600585154363-67eb9e2e2099?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1584622781564-1d987f7333c1?auto=format&fit=crop&w=800&q=80'
+                ]
+            },
+            'unit-9': {
+                title: 'Delta Sari Indah',
+                badge: '',
+                badgeColor: '',
+                location: 'Waru, Sidoarjo',
+                price: 'Rp 1.3 Milyar',
+                specs: { bed: 3, bath: 2, area: '95' },
+                desc: 'Perumahan legendaris yang masih terus melakukan pengembangan cluster baru. Berada di pintu gerbang antara Sidoarjo dan Surabaya.\n\nSangat strategis karena hanya 5 menit ke Bandara Juanda dan 5 Menit ke Pintu Tol Waru/Menanggal.',
+                images: [
+                    'https://images.unsplash.com/photo-1502005097973-6a7082348e28?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1600607688069-b50146059dce?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1558036117-15d82a90b9b1?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1600566753086-00f18efc2291?auto=format&fit=crop&w=800&q=80'
+                ]
+            },
+            'unit-10': {
+                title: 'Graha Anggrek Mas',
+                badge: 'EKSLUSIF',
+                badgeColor: 'bg-blue-500',
+                location: 'Pagerwojo, Sidoarjo',
+                price: 'Rp 890 Juta',
+                specs: { bed: 3, bath: 2, area: '80' },
+                desc: 'Cluster satu pintu dengan atmosfer keluarga yang hangat. Berada tepat di belakang Transmart Sidoarjo, memastikan segala kebutuhan hiburan dan belanja Anda terpenuhi dalam hitungan menit.\n\nLayout rumah dirancang lapang (open space) sehingga sirkulasi udara sangat baik.',
+                images: [
+                    'https://images.unsplash.com/photo-1542361345-89e58247f2d5?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1600607688069-b50146059dce?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1584622781564-1d987f7333c1?auto=format&fit=crop&w=800&q=80'
+                ]
+            },
+            'unit-11': {
+                title: 'Natura Residences',
+                badge: '',
+                badgeColor: '',
+                location: 'Sidoarjo Kota',
+                price: 'Rp 450 Juta',
+                specs: { bed: 2, bath: 1, area: '45' },
+                desc: 'Hunian bernuansa alam di sudut kota. Konsep green architecture diterapkan melalui ventilasi silang (cross ventilation) dan pencahayaan alami yang optimal. Hemat energi dan nyaman.',
+                images: [
+                    'https://images.unsplash.com/photo-1505843513577-22bb7d21e455?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1600585154363-67eb9e2e2099?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=800&q=80'
+                ]
+            },
+            'unit-12': {
+                title: 'Surya Asri',
+                badge: 'NEW PHASE',
+                badgeColor: 'bg-green-500',
+                location: 'Jumputrejo, Sidoarjo',
+                price: 'Rp 520 Juta',
+                specs: { bed: 2, bath: 1, area: '50' },
+                desc: 'Tahap terbaru dari Surya Asri. Terjual ludes pada tahap 1 dan 2 kini buka blok baru dengan desain fasad yang di-upgrade lebih modern tropis.\n\nLokasi berkembang pesat, dekat dengan rencana lingkar timur Sidoarjo.',
+                images: [
+                    'https://images.unsplash.com/photo-1593696140826-c58b021acf8b?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1556912172-45b7ee9819d3?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1584622781564-1d987f7333c1?auto=format&fit=crop&w=800&q=80'
+                ]
+            },
+            'second-1': {
+                title: 'Siap Huni Gading Fajar',
+                badge: 'FULL FURNISHED',
+                badgeColor: 'bg-gray-800',
+                location: 'Lingkar Barat, Sidoarjo',
+                price: 'Rp 750 Juta',
+                specs: { bed: 3, bath: 2, area: '90' },
+                desc: 'Rumah second sangat terawat di kawasan strategis Gading Fajar. Dijual beserta seluruh perabotannya (Full Furnished) mulai dari AC, Sofa, Kitchen Set, hingga Kulkas.\n\nSertifikat: SHM\nLegalitas clear and clean. Tinggal bawa koper langsung huni!',
+                images: [
+                    'https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=800&q=80'
+                ]
+            },
+            'second-2': {
+                title: 'Dekat Tol Waru',
+                badge: '',
+                badgeColor: '',
+                location: 'Waru, Sidoarjo',
+                price: 'Rp 1.2 Milyar',
+                specs: { bed: 4, bath: 3, area: '120' },
+                desc: 'Posisi rumah sangat idaman, selangkah dari gerbang Tol Waru. Sangat cocok bagi Anda yang bekerja di Surabaya namun ingin hunian tenang di Sidoarjo.\n\nKondisi rumah masih kokoh, dibangun dengan material kelas 1. Plafon tinggi sehingga ruangan tidak terasa panas.',
+                images: [
+                    'https://images.unsplash.com/photo-1449844908441-8829872d2607?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1600607687931-ce8e004a8c27?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1600210491369-e753d80a41f3?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80'
+                ]
+            },
+            'second-3': {
+                title: 'Tanah Luas Tulangan',
+                badge: 'BU (Cepat)',
+                badgeColor: 'bg-red-500',
+                location: 'Tulangan, Sidoarjo',
+                price: 'Rp 450 Juta',
+                specs: { bed: 2, bath: 1, area: '150' },
+                desc: 'Kesempatan langka! Dijual Butuh Uang (BU) rumah dengan sisa luas tanah yang sangat lebar di bagian belakang.\n\nSangat prospektif untuk dibangun kos-kosan atau pabrik home industry kecil. Harga di bawah pasaran, siapa cepat dia dapat!',
+                images: [
+                    'https://images.unsplash.com/photo-1572120360610-d971b9d7767c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1556912172-45b7ee9819d3?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=800&q=80'
+                ]
+            },
+            'second-4': {
+                title: 'Mewah Taman Pinang',
+                badge: 'LUXURY',
+                badgeColor: 'bg-brand-gold',
+                location: 'Sidoarjo Kota',
+                price: 'Rp 2.5 Milyar',
+                specs: { bed: 5, bath: 4, area: '200' },
+                desc: 'Hunian mewah 2 lantai di kawasan elite Taman Pinang Indah. Lingkungan para pengusaha dan pejabat.\n\nFasilitas dalam rumah:\n- 1 Master Bedroom super luas dengan bathub\n- Kitchen set premium\n- Carport muat 2 mobil besar (Pajero/Fortuner)\n- Taman depan dan belakang asri',
+                images: [
+                    'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1600607687931-ce8e004a8c27?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=800&q=80'
+                ]
+            },
+            'second-5': {
+                title: 'Pondok Tjandra Indah',
+                badge: '',
+                badgeColor: '',
+                location: 'Waru, Perbatasan Surabaya',
+                price: 'Rp 1.8 Milyar',
+                specs: { bed: 4, bath: 3, area: '150' },
+                desc: 'Rumah di kawasan legendaris Pondok Tjandra, perbatasan persis Sidoarjo - Surabaya. Akses sangat cepat ke Bandara Juanda dan Tol MERR.\n\nKondisi rumah sangat kokoh dengan kusen kayu jati asli. Cocok untuk Anda yang membutuhkan mobilitas tinggi ke pusat kota Surabaya.',
+                images: [
+                    'https://images.unsplash.com/photo-1512915922686-57c11dde9b6b?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1522771731478-45ebd3c40158?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1584622781564-1d987f7333c1?auto=format&fit=crop&w=800&q=80'
+                ]
+            },
+            'second-6': {
+                title: 'Taman Tiara Mediterania',
+                badge: 'NEGO TIPIS',
+                badgeColor: 'bg-blue-500',
+                location: 'Pusat Kota, Sidoarjo',
+                price: 'Rp 1.6 Milyar',
+                specs: { bed: 3, bath: 2, area: '130' },
+                desc: 'Perumahan eksklusif di pusat kota Sidoarjo, tepat di sebelah GOR Delta Sidoarjo. Keamanan super ketat dengan konsep satu pintu (one gate system) berlapis.\n\nFasad bergaya mediterania klasik. Bangunan tidak ada bocor, siap huni. Harga masih bisa dinegosiasikan bagi pembeli serius cash keras.',
+                images: [
+                    'https://images.unsplash.com/photo-1576941089067-2de3c901e126?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1600607688069-b50146059dce?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1558036117-15d82a90b9b1?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1600566753086-00f18efc2291?auto=format&fit=crop&w=800&q=80'
+                ]
+            }
+        };
+
+        function openDetail(unitId) {
+            const data = propertiesData[unitId];
+            if (!data) return;
+
+            // Isi Data Teks
+            document.getElementById('detail-header-title').innerText = data.title;
+            document.getElementById('detail-title').innerText = data.title;
+            document.getElementById('detail-location').innerText = data.location;
+            document.getElementById('detail-price').innerText = data.price;
+            document.getElementById('detail-bed').innerText = data.specs.bed;
+            document.getElementById('detail-bath').innerText = data.specs.bath;
+            document.getElementById('detail-area').innerText = data.specs.area + 'm²';
+            document.getElementById('detail-desc').innerText = data.desc;
+            document.getElementById('detail-footer-title').innerText = data.title;
+
+            // Atur Badge jika ada
+            const badgeEl = document.getElementById('detail-badge');
+            if (data.badge) {
+                badgeEl.innerText = data.badge;
+                badgeEl.className = `absolute top-4 left-4 text-white text-xs font-bold px-3 py-1 rounded-full z-10 ${data.badgeColor}`;
+                badgeEl.classList.remove('hidden');
+            } else {
+                badgeEl.classList.add('hidden');
+            }
+
+            // Atur Galeri Foto
+            const mainImg = document.getElementById('detail-main-img');
+            mainImg.src = data.images[0]; // Set foto pertama sebagai foto utama
+            
+            const thumbContainer = document.getElementById('detail-thumbnails');
+            thumbContainer.innerHTML = ''; // Bersihkan thumbnail lama
+            
+            data.images.forEach((imgUrl, index) => {
+                // Buat elemen thumbnail 
+                const thumbDiv = document.createElement('div');
+                // Beri styling (ukuran kotak, radius, kursor, dan efek aktif/tidak aktif)
+                thumbDiv.className = `w-20 md:w-28 h-16 md:h-20 flex-shrink-0 rounded-lg overflow-hidden cursor-pointer border-2 transition-all duration-200 ${index === 0 ? 'border-brand-gold opacity-100' : 'border-transparent opacity-60 hover:opacity-100'}`;
+                
+                const imgEl = document.createElement('img');
+                imgEl.src = imgUrl;
+                imgEl.className = "w-full h-full object-cover";
+                
+                // Tambahkan event saat thumbnail diklik
+                thumbDiv.onclick = function() {
+                    // Ganti foto utama
+                    mainImg.src = imgUrl;
+                    // Hapus border aktif dari semua thumbnail
+                    Array.from(thumbContainer.children).forEach(child => {
+                        child.classList.remove('border-brand-gold', 'opacity-100');
+                        child.classList.add('border-transparent', 'opacity-60');
+                    });
+                    // Tambah border aktif ke thumbnail yang diklik
+                    this.classList.remove('border-transparent', 'opacity-60');
+                    this.classList.add('border-brand-gold', 'opacity-100');
+                };
+
+                thumbDiv.appendChild(imgEl);
+                thumbContainer.appendChild(thumbDiv);
+            });
+
+            // Atur Tombol WA
+            const waNumber = "6285232190937";
+            const waText = `Halo Admin Bams Property Sidoarjo, saya tertarik dan ingin menanyakan ketersediaan unit untuk *${data.title}* yang berlokasi di ${data.location}. Mohon info detailnya ya.`;
+            document.getElementById('detail-wa-btn').href = `https://wa.me/${waNumber}?text=${encodeURIComponent(waText)}`;
+
+            // Tampilkan Modal dengan Animasi
+            const modal = document.getElementById('property-detail-overlay');
+            modal.classList.remove('hidden');
+            // Sedikit delay agar transisi CSS berjalan (dari translate-x-full ke 0)
+            setTimeout(() => {
+                modal.classList.add('modal-active');
+                modal.classList.remove('modal-enter');
+            }, 10);
+            
+            // Kunci scroll halaman belakang
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeDetail() {
+            const modal = document.getElementById('property-detail-overlay');
+            // Mainkan animasi keluar
+            modal.classList.add('modal-enter');
+            modal.classList.remove('modal-active');
+            
+            // Sembunyikan setelah animasi selesai
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                // Buka kunci scroll
+                document.body.classList.remove('overflow-hidden');
+            }, 300);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Logika Navbar (Glassmorphism on Scroll)
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('glass-nav');
+                    navbar.classList.remove('py-4');
+                    navbar.classList.add('py-2');
+                } else {
+                    navbar.classList.remove('glass-nav');
+                    navbar.classList.add('py-4');
+                    navbar.classList.remove('py-2');
+                }
+            });
+
+            // 2. Mobile Menu Toggle
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+            // Close mobile menu on link click
+            menu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.add('hidden');
+                });
+            });
+
+            // 3. Animasi "Swing Masuk" (Scroll Reveal)
+            const revealElements = document.querySelectorAll('.reveal');
+            
+            const revealOptions = {
+                threshold: 0.15, // Memicu saat 15% elemen terlihat
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        // Optional: stop observing once revealed
+                        // observer.unobserve(entry.target); 
+                    }
+                });
+            }, revealOptions);
+
+            revealElements.forEach(el => {
+                revealOnScroll.observe(el);
+            });
+
+            // 4. Handle Form to WhatsApp
+            const waForm = document.getElementById('waForm');
+            waForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const type = document.getElementById('form-type').value;
+                const name = document.getElementById('form-name').value;
+                const phone = document.getElementById('form-phone').value;
+                const message = document.getElementById('form-message').value;
+                
+                // Format Pesan
+                const waNumber = "6285232190937"; // Nomor tujuan
+                let waText = `Halo Admin Bams Property Sidoarjo,\n\nSaya ${name}.\nSaya tertarik untuk *${type}*.\n\nNomor Kontak: ${phone}\nPesan/Keterangan:\n${message}\n\nMohon informasi lebih lanjut. Terima kasih.`;
+                
+                // Encode untuk URL
+                const encodedText = encodeURIComponent(waText);
+                const waUrl = `https://wa.me/${waNumber}?text=${encodedText}`;
+                
+                // Buka di tab baru
+                window.open(waUrl, '_blank');
+                
+                // Reset form (opsional)
+                waForm.reset();
+            });
+        });
+    </script>
+</body>
+</html>
